@@ -31,12 +31,12 @@ jobs:
       - name: Extract project
         run: |
           unzip -q patapat-accept-project.zip -d project
-          chmod +x project/android/gradlew
+          
 
       - name: Build APK
         run: |
-          cd project/android
-          ./gradlew --no-daemon assembleDebug
+          cd project
+          find . -name gradlew -type f -exec sh -c 'cd "$(dirname "$1")" && chmod +x gradlew && ./gradlew --no-daemon assembleDebug' _ {} \;
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
