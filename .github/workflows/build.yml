@@ -24,6 +24,8 @@ jobs:
           GRADLE_DIR=$(find app-src -name "gradlew" | head -n 1 | xargs dirname)
           echo "Found gradle in $GRADLE_DIR"
           cd "$GRADLE_DIR"
+          mkdir -p gradle/wrapper
+          curl -L https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
       - name: Upload APK
