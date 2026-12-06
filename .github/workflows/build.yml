@@ -13,7 +13,7 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o patapat-accept-project.zip -d app-src
-          ls app-src
+          ls -R app-src | head -n 100
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -25,9 +25,9 @@ jobs:
           channel: 'stable'
       - name: Build APK
         run: |
-          FLUTTER_DIR=$(find app-src -name "pubspec.yaml" | head -n 1 | xargs dirname)
-          echo "Found flutter in $FLUTTER_DIR"
-          cd "$FLUTTER_DIR"
+          cd app-src/patapat-accept
+          pwd
+          ls
           flutter pub get
           flutter build apk --debug
       - name: Upload APK
