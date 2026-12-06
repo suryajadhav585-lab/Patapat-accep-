@@ -13,23 +13,27 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o patapat-accept-project.zip -d app-src
-          ls -R app-src | head -n 100
+          ls app-src/patapat-accept
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
       - name: Build APK
         run: |
           cd app-src/patapat-accept
-          pwd
-          ls
-          flutter pub get
-          flutter build apk --debug
+          npm install
+          npm run build
+          npx cap sync android
+          cd android
+          mkdir -p gradle/wrapper
+          curl -L https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
