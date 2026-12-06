@@ -27,6 +27,7 @@ jobs:
         run: |
           cd app-src/patapat-accept
           npm install --legacy-peer-deps
+          npm install --legacy-peer-deps @capacitor/cli @capacitor/core @capacitor/android
           npm run build
           npx cap sync android
           cd android
