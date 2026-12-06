@@ -31,6 +31,7 @@ jobs:
           npm run build
           mkdir -p www
           cp -r dist/* www/
+          printf '{"appId":"com.patapat.accept","appName":"Patapat Accept","webDir":"www"}' > capacitor.config.json
           rm -rf android
           npx cap add android
           npx cap sync android
