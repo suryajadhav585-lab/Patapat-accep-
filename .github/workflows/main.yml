@@ -43,7 +43,7 @@ jobs:
       - name: Build APK
         run: |
                  cd "$(dirname "$GRADLEW")"
-                              printf "distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\n" > gradle/wrapper/gradle-wrapper.properties
+                                 find . -name MainActivity.kt -exec sed -i 's/enableEdgeToEdge()/\/\/ enableEdgeToEdge()/' {} \; || true   
                     chmod +x gradlew
                  sed -i '/enableEdgeToEdge/d' app/src/main/java/com/example/patapataccept/MainActivity.kt
                   ./gradlew --no-daemon assembleDebug
