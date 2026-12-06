@@ -42,10 +42,10 @@ jobs:
 
       - name: Build APK
         run: |
-          cd project/patapat-accept/android
-                 gradle wrapper --gradle-version 8.9
-          cd "$(dirname "$GRADLEW")"
-          ./gradlew --no-daemon assembleDebug
+           cd "$(dirname "$GRADLEW")"
+                   gradle wrapper --gradle-version 8.9
+            chmod +x gradlew
+                      ./gradlew --no-daemon assembleDebug
 
       - name: Prepare APK
         run: |
