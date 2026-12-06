@@ -43,7 +43,8 @@ jobs:
       - name: Build APK
         run: |
                  cd "$(dirname "$GRADLEW")"
-                                             printf "distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\n" > gradle/wrapper/gradle-wrapper.properties   
+                                    printf "distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\n" > gradle/wrapper/gradle-wrapper.properties
+                                          curl -L -o gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.9/gradle/wrapper/gradle-wrapper.jar || true
                     chmod +x gradlew
                        find . -name MainActivity.kt -exec sed -i 's/enableEdgeToEdge()/\/\/ enableEdgeToEdge()/' {} \; || true
                   ./gradlew --no-daemon assembleDebug
