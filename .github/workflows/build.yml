@@ -19,17 +19,19 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
       - name: Build APK
         run: |
-          GRADLE_DIR=$(find app-src -name "gradlew" | head -n 1 | xargs dirname)
-          echo "Found gradle in $GRADLE_DIR"
-          cd "$GRADLE_DIR"
-          mkdir -p gradle/wrapper
-          curl -L https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
-          chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          FLUTTER_DIR=$(find app-src -name "pubspec.yaml" | head -n 1 | xargs dirname)
+          echo "Found flutter in $FLUTTER_DIR"
+          cd "$FLUTTER_DIR"
+          flutter pub get
+          flutter build apk --debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: '**/app-debug.apk'
+          path: '**/*.apk'
