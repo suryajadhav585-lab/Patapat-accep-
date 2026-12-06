@@ -26,7 +26,7 @@ jobs:
       - name: Build APK
         run: |
           cd app-src/patapat-accept
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           npx cap sync android
           cd android
