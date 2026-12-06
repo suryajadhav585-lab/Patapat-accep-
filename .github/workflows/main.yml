@@ -30,7 +30,34 @@ jobs:
       - name: Extract project
         run: |
           unzip -q patapat-accept-project.zip -d project
-
+          - name: Fix MainActivity
+           run: |
+          
+          python3 - << 'PY'
+          import pathlib, re
+          files = list(pathlib.Path("project").rglob("MainActivity.kt"))
+          for p in files:
+              text = p.read_text()
+              # onRequestPermissionsResult method delete kar - brace count karun
+              idx = text.find("override fun onRequestPermissionsResult")
+              if idx == -1:
+                  continue
+              start = text.rfind("\n", 0, idx)
+              brace_idx = text.find("{", idx)
+              depth = 0
+              i = brace_idx
+              while i < len(text):
+                  if text[i] == "{":
+                      depth += 1
+                  elif text[i] == "}":
+                      depth -= 1
+                      if depth == 0:
+                          break
+                  i += 1
+              text = text[:start+1] + text[i+2:]
+              p.write_text(text)
+              print(f"Fixed {p}")
+          PY
       - name: Find Gradle Wrapper
         run: |
           GRADLEW=$(find project -type f -name gradlew -print -quit)
