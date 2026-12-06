@@ -29,6 +29,8 @@ jobs:
           npm install --legacy-peer-deps
           npm install --legacy-peer-deps @capacitor/cli @capacitor/core @capacitor/android
           npm run build
+          mkdir -p www
+          cp -r dist/* www/
           npx cap sync android
           cd android
           mkdir -p gradle/wrapper
