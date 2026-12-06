@@ -21,9 +21,11 @@ jobs:
           distribution: 'temurin'
       - name: Build APK
         run: |
-          cd app-src
-          find . -name "gradlew" -exec chmod +x {} \;
-          ./gradlew assembleDebug --stacktrace || ./gradlew assembleDebug --stacktrace
+          GRADLE_DIR=$(find app-src -name "gradlew" | head -n 1 | xargs dirname)
+          echo "Found gradle in $GRADLE_DIR"
+          cd "$GRADLE_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
