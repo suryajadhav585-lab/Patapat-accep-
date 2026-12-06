@@ -42,10 +42,11 @@ jobs:
 
       - name: Build APK
         run: |
-           cd "$(dirname "$GRADLEW")"
-                   gradle wrapper --gradle-version 8.9
-            chmod +x gradlew
-                      ./gradlew --no-daemon assembleDebug
+                 cd "$(dirname "$GRADLEW")"
+                        gradle wrapper --gradle-version 8.9
+                    chmod +x gradlew
+                 sed -i '/enableEdgeToEdge/d' app/src/main/java/com/example/patapataccept/MainActivity.kt
+                  ./gradlew --no-daemon assembleDebug
 
       - name: Prepare APK
         run: |
