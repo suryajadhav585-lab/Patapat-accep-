@@ -30,10 +30,29 @@ jobs:
       - name: Extract project
         run: |
          unzip -q patapat-accept-project.zip -d project
-      - name: Fix MainActivity
-        run: python3 -c "import pathlib,re; p=pathlib.Path('android/app/src/main/java/com/patapat/accept/MainActivity.kt'); t=p.read_text(); t=re.sub(r'override fun onRequestPermissionsResult.*?^    }', '', t, flags=re.S|re.M); p.write_text(t)"
-        
-      - name: Find Gradle Wrapper
+          - name: Fix MainActivity
+      run: |
+        python3 << 'PY'
+        import pathlib, glob
+        files = glob.glob('**/MainActivity.kt', recursive=True)
+        print(files)
+        for fp in files:
+            p = pathlib.Path(fp)
+            lines = p.read_text().splitlines(True)
+            out = []
+            skip = False
+            for line in lines:
+                if 'onRequestPermissionsResult' in line:
+                    skip = True
+                    continue
+                if skip:
+                    if line.strip() == '}':
+                        skip = False
+                    continue
+                out.append(line)
+            p.write_text(''.join(out))
+        PY
+        - name: Find Gradle Wrapper
         run: |
           GRADLEW=$(find project -type f -name gradlew -print -quit)
           if [ -z "$GRADLEW" ]; then
