@@ -29,11 +29,11 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q patapat-accept-project.zip -d project
-          - name: Fix MainActivity
+         unzip -q patapat-accept-project.zip -d project
+         - name: Fix MainActivity
            run: |
           
-          python3 - << 'PY'
+         python3 - << 'PY'
           import pathlib, re
           files = list(pathlib.Path("project").rglob("MainActivity.kt"))
           for p in files:
